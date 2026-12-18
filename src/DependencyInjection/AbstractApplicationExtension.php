@@ -37,7 +37,7 @@ abstract class AbstractApplicationExtension extends Extension
 		$mergedConfig = $this->processConfiguration($configuration, $configs);
 
 		// Optional extension hook - see method description below
-		$mergedConfig = $this->loadServicesWithMergedConfig($mergedConfig, $containerBuilder);
+		$mergedConfig = $this->loadServicesWithMergedConfig($mergedConfig);
 
 		$this->parseConfigTreeRecursive($configTree, $this->configurationStructure);
 
