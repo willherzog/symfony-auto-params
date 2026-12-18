@@ -22,3 +22,19 @@ use WHSymfony\Config\Definition\ConfigDefinitionAttributes;
             /* ... */
         ->end()
 ```
+
+Conversely, to prevent non-prototyped child array nodes from being turned into child parameters (i.e. to instead have a parent paremeter that is an array of arrays), add the following attribute to the parent array node:
+
+```php
+<?php
+
+// Configuration.php
+
+use WHSymfony\Config\Definition\ConfigDefinitionAttributes;
+
+/* ... */
+        ->arrayNode('parent_node') // Replace "parent_node" with the actual node name
+            ->attribute(ConfigDefinitionAttributes::NO_AUTO_PARAM_RECURSION, true)
+            /* ... */
+        ->end()
+```

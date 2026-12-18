@@ -75,6 +75,7 @@ abstract class AbstractApplicationExtension extends Extension
 			if(
 				$node instanceof ArrayNode
 				&& $paramDepth <= $this->maxParamDepth
+				&& !$node->getAttribute(ConfigDefinitionAttributes::NO_AUTO_PARAM_RECURSION)
 				&& (
 					!$node instanceof PrototypedArrayNode
 					|| (
